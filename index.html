@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مسبحة إلكترونية تفاعلية بتصميم إسلامي فاخر لمتابعة الأذكار والتسبيح بعد الصلاة.">
+    <title>السبحة الإلكترونية | Tasbeeh Digital</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Reem+Kufi:wght@400..700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Lights -->
+    <div class="ambient-glow glow-top"></div>
+    <div class="ambient-glow glow-bottom"></div>
+
+    <!-- Main Container -->
+    <div class="app-container" id="appContainer">
+        <!-- Header / Logo & Controls -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="islamic-star"><i class="fa-solid fa-star-and-crescent"></i></span>
+                <h1 class="app-title">السبحة الإلكترونية</h1>
+            </div>
+            <div class="header-actions">
+                <button id="soundToggle" class="icon-btn" aria-label="كتم/تفعيل الصوت" title="تفعيل/كتم الصوت">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button id="themeToggle" class="icon-btn" aria-label="تغيير المظهر" title="تغيير المظهر">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="resetBtn" class="icon-btn danger" aria-label="إعادة ضبط" title="إعادة ضبط السبحة (R)">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Display Panel -->
+        <main class="main-display">
+            <!-- Phase Progress Badges -->
+            <div class="phases-indicator" id="phasesIndicator">
+                <div class="phase-badge active" id="phase1" data-phase="1">
+                    <span class="badge-num">١</span>
+                    <span class="badge-text">سبحان الله</span>
+                </div>
+                <div class="phase-badge" id="phase2" data-phase="2">
+                    <span class="badge-num">٢</span>
+                    <span class="badge-text">الحمد لله</span>
+                </div>
+                <div class="phase-badge" id="phase3" data-phase="3">
+                    <span class="badge-num">٣</span>
+                    <span class="badge-text">الله أكبر</span>
+                </div>
+            </div>
+
+            <!-- Active Dhikr Calligraphy Card -->
+            <div class="dhikr-card" id="dhikrCard">
+                <div class="dhikr-text-container">
+                    <p class="dhikr-translation" id="dhikrTrans">GLORY BE TO ALLAH</p>
+                    <h2 class="dhikr-arabic" id="dhikrArabic">سُبْحَانَ اللهِ</h2>
+                    <p class="dhikr-counter-sub" id="dhikrCounterSub">٣٣/٠</p>
+                </div>
+                <!-- Decorative Border -->
+                <div class="decorative-border-top"></div>
+                <div class="decorative-border-bottom"></div>
+            </div>
+
+            <!-- Visual Bead / Circular Counter -->
+            <div class="counter-container">
+                <svg class="progress-ring" width="280" height="280">
+                    <!-- Glow effect filter -->
+                    <defs>
+                        <filter id="gold-glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="8" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    <!-- Track Circle -->
+                    <circle class="progress-ring__track" cx="140" cy="140" r="120" />
+                    <!-- Progress Circle -->
+                    <circle class="progress-ring__circle" id="progressCircle" cx="140" cy="140" r="120" />
+                </svg>
+                
+                <!-- Center Numeric Display -->
+                <div class="counter-inner-circle" id="counterBtn" role="button" tabindex="0" aria-label="اضغط للتسبيح">
+                    <div class="ripple-container" id="rippleContainer"></div>
+                    <span class="total-label">المجموع</span>
+                    <span class="counter-number" id="counterNum">0</span>
+                    <span class="keyboard-hint"><i class="fa-solid fa-keyboard"></i> اضغط أي مفتاح</span>
+                </div>
+            </div>
+
+            <!-- Shahada Call to Action Alert -->
+            <div class="shahada-banner hidden" id="shahadaBanner">
+                <div class="shahada-banner-content">
+                    <span class="pulse-icon"><i class="fa-solid fa-angles-down"></i></span>
+                    <p>أكمل المئة بـ <strong>مفتاح الإدخال (Enter)</strong></p>
+                </div>
+            </div>
+
+            <!-- Last Shahada Modal/Panel -->
+            <div class="shahada-panel hidden" id="shahadaPanel">
+                <div class="shahada-card">
+                    <div class="shahada-pattern"></div>
+                    <h3>ختام التسبيح (تمام المئة)</h3>
+                    <p class="shahada-arabic">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p>
+                    <p class="shahada-english">There is no deity but Allah alone, who has no partner. His is the dominion and His is the praise, and He is Able to do all things.</p>
+                    <button class="gold-action-btn" id="finishShahadaBtn">
+                        <span class="btn-text">الحمد لله، أتممت الذكر</span>
+                        <span class="btn-key-hint">Enter ↵</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Stats and History Dashboard -->
+        <footer class="app-footer">
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statStreak">0</span>
+                        <span class="stat-label">أيام متتالية</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statTodaySets">0</span>
+                        <span class="stat-label">ختمات اليوم</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statTotalTasbeeh">0</span>
+                        <span class="stat-label">إجمالي التسبيحات</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="shortcuts-legend">
+                <span>اختصارات لوحة المفاتيح:</span>
+                <span class="shortcut"><kbd>أي مفتاح</kbd> تسبيح</span>
+                <span class="shortcut"><kbd>Enter ↵</kbd> تهليل المئة</span>
+                <span class="shortcut"><kbd>R</kbd> تصفير</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Audio assets generated dynamically via Web Audio API -->
+    <script src="script.js"></script>
+</body>
+</html>
